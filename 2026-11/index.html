@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="紫小讯月刊·2026年11月刊，回顾紫讯技术2026年10月公司发展、AI能力建设、产品技术、员工荣誉与企业文化动态。">
+  <title>紫小讯月刊｜2026年11月刊</title>
+  <style>
+    :root {
+      --night:#10192f; --ink:#142019; --paper:#f5f2e8; --white:#fffdf7;
+      --blue:#2364ff; --cyan:#55d8ff; --lime:#c9f227; --orange:#ff6b3d;
+      --pink:#ff8eaa; --muted:#657067; --line:rgba(20,32,25,.16);
+      --display:"HarmonyOS Sans SC","MiSans","Source Han Sans SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+      --body:"HarmonyOS Sans SC","MiSans","Source Han Sans SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+    body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--body);line-height:1.85;letter-spacing:.015em}
+    body::before{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E")}
+    a{color:inherit}.progress{position:fixed;z-index:120;top:0;left:0;width:0;height:4px;background:linear-gradient(90deg,var(--lime),var(--cyan),var(--orange))}
+    .nav{position:fixed;z-index:90;left:18px;top:50%;display:grid;gap:5px;padding:8px;border:1px solid rgba(255,255,255,.5);border-radius:20px;background:rgba(255,255,255,.72);box-shadow:0 18px 55px rgba(16,25,47,.16);backdrop-filter:blur(16px);transform:translateY(-50%)}
+    .nav a{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;color:#70786f;font:800 10px var(--body);text-decoration:none;transition:.2s}.nav a:hover,.nav a.active{color:#fff;background:var(--blue);transform:scale(1.08)}
+    .cover,.page{position:relative;min-height:100svh;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+    .page{padding:clamp(44px,7vh,80px) clamp(34px,8vw,144px);display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--line);background:var(--white)}
+    .page::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.3;background-image:linear-gradient(rgba(35,100,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(35,100,255,.055) 1px,transparent 1px);background-size:50px 50px;mask-image:linear-gradient(to bottom,transparent,#000 15%,#000 85%,transparent)}
+    .page>*{position:relative;z-index:1}
+    .cover{padding:clamp(28px,5vh,58px) clamp(34px,7vw,120px);display:grid;grid-template-rows:auto 1fr auto;color:#fff;background:var(--night);isolation:isolate}
+    .cover::before{content:"";position:absolute;z-index:-2;inset:-20%;background:radial-gradient(circle at 77% 35%,rgba(85,216,255,.3),transparent 24%),radial-gradient(circle at 22% 78%,rgba(201,242,39,.2),transparent 20%),conic-gradient(from 220deg at 70% 45%,transparent,rgba(35,100,255,.38),transparent 35%);animation:drift 12s ease-in-out infinite alternate}
+    .cover::after{content:"11";position:absolute;z-index:-1;right:-.06em;bottom:-.23em;color:rgba(255,255,255,.045);font:900 min(60vw,720px)/1 var(--body);letter-spacing:-.12em}
+    @keyframes drift{to{transform:translate3d(2%,1.5%,0) rotate(2deg)}}
+    .mast{display:flex;justify-content:space-between;gap:20px;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.25);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+    .cover-main{align-self:center;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.7fr);gap:7vw;align-items:center}
+    .issue{margin:0 0 18px;color:var(--lime);font-size:13px;font-weight:800;letter-spacing:.24em;text-transform:uppercase}
+    h1{margin:0;font:900 clamp(58px,9.5vw,128px)/.9 var(--display);letter-spacing:-.09em;text-wrap:balance}.cover-sub{max-width:690px;margin:30px 0 0;color:rgba(255,255,255,.78);font:400 clamp(19px,2.3vw,28px)/1.55 var(--display)}
+    .signal{position:relative;aspect-ratio:1;display:grid;place-items:center}.signal::before,.signal::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.27)}.signal::before{inset:9%;animation:pulse 3.4s ease-in-out infinite}.signal::after{inset:24%;border-color:var(--lime)}
+    .signal b{font:900 clamp(68px,9vw,122px)/1 var(--body);letter-spacing:-.08em}.signal span{position:absolute;right:4%;bottom:14%;padding:8px 14px;color:var(--night);background:var(--lime);font-size:11px;font-weight:900;letter-spacing:.12em;transform:rotate(-5deg)}
+    @keyframes pulse{50%{transform:scale(1.07);opacity:.5}}
+    .cover-foot{display:flex;justify-content:space-between;gap:24px;align-items:end}.chips{display:flex;gap:9px;flex-wrap:wrap}.chips span{padding:7px 13px;border:1px solid rgba(255,255,255,.32);border-radius:999px;font-size:11px}.cover-foot p{margin:0;color:rgba(255,255,255,.48);font-size:11px;text-align:right}
+    .kicker{display:flex;align-items:center;gap:12px;margin-bottom:18px;color:var(--orange);font-size:12px;font-weight:900;letter-spacing:.19em;text-transform:uppercase}.kicker::before{content:"";width:40px;height:3px;background:currentColor}
+    h2{max-width:980px;margin:0 0 28px;font:900 clamp(36px,5vw,68px)/1.08 var(--display);letter-spacing:-.045em;text-wrap:balance}h3{margin:0;font:800 clamp(21px,2.5vw,30px)/1.35 var(--display);text-wrap:balance}
+    p{margin:0 0 18px}.lede{max-width:850px;color:#465148;font:400 clamp(17px,1.8vw,21px)/1.9 var(--display)}.body-copy{text-align:justify;text-justify:inter-ideograph}.dropcap::first-letter{float:left;margin:.08em .12em 0 0;color:var(--orange);font:900 4.6em/.75 var(--display)}
+    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-flex;align-items:center;gap:8px;min-height:43px;padding:8px 16px;border:1px solid currentColor;border-radius:999px;font-size:13px;font-weight:800;text-decoration:none;transition:.2s}.btn::after{content:"↗"}.btn:hover{color:#fff;background:var(--ink);transform:translateY(-2px)}
+    .preface-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:7vw;align-items:start}.toc{padding:30px;background:#e9eeff;border-top:5px solid var(--blue)}.toc h3{margin-bottom:14px;font-size:20px}.toc a{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px;text-decoration:none}.toc b{color:var(--blue)}.toc a:hover{color:var(--blue)}
+    .cosi{color:#fff;background:linear-gradient(125deg,#172342 0 56%,#2364ff 56% 100%)}.cosi::after{opacity:.17;background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px)}.cosi .kicker{color:var(--lime)}.cosi .lede{color:rgba(255,255,255,.78)}.cosi .btn:hover{color:var(--night);background:var(--lime)}
+    .cosi-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:7vw;align-items:center}.hub-orbit{position:relative;width:min(100%,500px);aspect-ratio:1;margin:auto;display:grid;place-items:center}.hub-orbit::before,.hub-orbit::after{content:"";position:absolute;border:1px solid rgba(255,255,255,.3);border-radius:50%}.hub-orbit::before{inset:4%}.hub-orbit::after{inset:21%;border-color:var(--lime)}.hub-core{width:38%;aspect-ratio:1;display:grid;place-items:center;border-radius:28%;color:var(--night);background:var(--lime);font:900 30px/1 var(--body);transform:rotate(-6deg);box-shadow:0 20px 70px rgba(201,242,39,.3)}.orb{position:absolute;padding:8px 12px;border:1px solid rgba(255,255,255,.32);border-radius:999px;background:rgba(255,255,255,.08);font-size:12px}.o1{top:8%;left:36%}.o2{right:0;top:47%}.o3{bottom:8%;left:37%}.o4{left:0;top:47%}
+    .mdf-grid,.xiaoz-grid,.feature-grid,.culture-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(38px,7vw,90px);align-items:center}.media{position:relative;margin:0}.media img{width:100%;max-height:70vh;object-fit:contain;display:block;border-radius:22px;box-shadow:0 24px 80px rgba(16,25,47,.16);background:#fff}.zoomable{cursor:zoom-in}.zoom-hint{position:absolute;z-index:2;right:12px;top:12px;padding:7px 11px;border-radius:999px;color:#fff;background:rgba(16,25,47,.76);font-size:11px;backdrop-filter:blur(8px)}
+    .mdf-page{background:linear-gradient(108deg,#e9e4ff 0 43%,#fff5df 43% 100%)}.mdf-page .mdf-grid{grid-template-columns:minmax(330px,.72fr) minmax(0,1.28fr);gap:clamp(42px,7vw,110px)}.mdf-page .media,.xiaoz .media{padding:18px;border-radius:30px;background:linear-gradient(155deg,#5132b8,#7d5ae1);box-shadow:0 28px 80px rgba(51,31,116,.2)}.mdf-page .media img,.xiaoz .media img{width:auto;max-width:100%;height:min(72vh,650px);max-height:none;margin:auto;border-radius:14px;box-shadow:0 18px 48px rgba(16,25,47,.2)}
+    .metric{display:flex;align-items:flex-end;gap:12px;margin:24px 0}.metric strong{color:var(--blue);font:900 clamp(70px,10vw,132px)/.78 var(--body);letter-spacing:-.09em}.metric span{padding-bottom:8px;color:var(--orange);font-weight:900}.note{padding:16px 18px;border-left:4px solid var(--lime);background:#eef7c9;font-size:13px;text-align:justify}
+    .xiaoz{background:linear-gradient(108deg,#fff1c9 0 54%,#e8e1ff 54% 100%)}.xiaoz-grid{grid-template-columns:minmax(0,1.25fr) minmax(330px,.75fr)}.xiaoz-card{padding:34px;border:1px solid var(--line);border-radius:28px;background:rgba(255,255,255,.75)}.quote{margin:26px 0 0;padding:20px 0 20px 24px;border-left:4px solid var(--orange);font:800 19px/1.75 var(--display);text-align:justify}
+    .practice{color:var(--ink);background:linear-gradient(132deg,#f2eee3 0 63%,#e5edf2 63% 100%)}.practice .kicker{color:#367684}.practice .lede{color:#556159}.practice-cards{height:min(52vh,470px);min-height:420px;display:grid;grid-template-columns:1.08fr .92fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}.practice-card{min-height:0;padding:26px;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 50px rgba(28,44,38,.07)}.practice-card:first-child{grid-row:1 / span 2;background:#efd7a9;border-color:rgba(154,105,44,.2)}.practice-card:nth-child(2){background:#cfe3d2;border-color:rgba(54,113,81,.2)}.practice-card:nth-child(3){background:#dcd5ee;border-color:rgba(92,73,145,.2)}.practice-card h3{margin-bottom:12px}.practice-card p{color:#4f5a53;font-size:14px;text-align:justify}.practice-card ul{padding-left:18px;color:#4f5a53;font-size:13px}.practice-card .btns{margin-top:auto}.practice .btn:hover{color:#fff;background:var(--ink)}
+    .products{background:#eaf4ff}.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}.product-card{min-height:330px;padding:28px;display:flex;flex-direction:column;border:1px solid rgba(35,100,255,.18);background:#fff}.product-card:nth-child(2){transform:translateY(24px)}.product-card .date{color:var(--orange);font-size:12px;font-weight:900;letter-spacing:.08em}.product-card h3{margin:18px 0 12px;font-family:var(--body);font-size:22px}.product-card p{color:#5b665f;font-size:13px;text-align:justify}.product-card .btns{margin-top:auto}.product-card .btn{font-size:12px}
+    .systems-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:30px}.system-card{padding:28px;border:1px solid var(--line);background:#fff}.system-card time{color:var(--blue);font-size:12px;font-weight:900}.system-card h3{margin:12px 0}.system-card p{color:var(--muted);font-size:13px;text-align:justify}
+    .honor-hero{color:#fff;background:linear-gradient(135deg,#11182b,#18274a 62%,#ff6b3d 62%)}.honor-hero .kicker{color:var(--lime)}.honor-hero h2{max-width:760px}.honor-hero .lede{color:rgba(255,255,255,.76)}.honor-hero .media img{max-height:58vh}.honor-hero .media{transform:rotate(1deg)}
+    .honors{background:linear-gradient(120deg,#f5ecdf,#e9eee8)}.honor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.honor-card{position:relative;padding:16px 16px 24px;border:1px solid var(--line);border-radius:22px}.honor-card:nth-child(1){background:#f3d8c5;border-color:rgba(166,91,55,.2)}.honor-card:nth-child(2){background:#d9e4f3;border-color:rgba(54,91,145,.2)}.honor-card:nth-child(3){background:#d5e7dc;border-color:rgba(47,109,75,.2)}.honor-card img{width:100%;height:310px;object-fit:contain;display:block;border-radius:13px;background:rgba(255,255,255,.38)}.honor-card h3{margin:18px 4px 8px;font-size:22px}.honor-card p{margin:0 4px;color:#4d5a52;font-size:13px;text-align:justify}
+    .culture{background:#e9f7d5}.culture-grid{align-items:stretch}.basketball{min-height:520px;border-radius:24px;background:url("../assets/2026-11/basketball.jpg") center/cover no-repeat;box-shadow:inset 0 -160px 100px rgba(0,0,0,.58);display:flex;align-items:end;padding:32px;color:#fff}.basketball h3{font-size:34px}.culture-list{display:grid;gap:14px}.culture-item{padding:24px;border:1px solid var(--line);background:rgba(255,255,255,.7)}.culture-item time{color:var(--orange);font-size:12px;font-weight:900}.culture-item h3{margin:8px 0}.culture-item p{margin:0;color:#5c685f;font-size:13px;text-align:justify}
+    .timeline{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px;margin-top:30px}.time-item{display:grid;grid-template-columns:70px 1fr;gap:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.76)}.time-item time{padding-top:2px;color:var(--orange);font-size:12px;font-weight:900;text-align:right;white-space:nowrap}.time-item strong{display:block;font:800 16px var(--display)}.time-item span{color:var(--muted);font-size:11px}
+    .sources{color:rgba(255,255,255,.82);background:var(--night)}.sources h2{color:#fff}.sources .kicker{color:var(--lime)}.source-list{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}.source-list a{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.14);text-decoration:none}.source-list b{color:var(--lime);font-size:12px}.source-list span{font-size:13px}.source-list small{color:rgba(255,255,255,.42)}.source-list a:hover{color:var(--cyan)}
+    footer{padding:30px clamp(28px,7vw,100px);display:flex;justify-content:space-between;gap:20px;color:var(--muted);background:var(--white);font-size:11px}
+    [data-reveal]{opacity:0;transform:translateY(18px);transition:.62s ease}[data-reveal].revealed{opacity:1;transform:none}
+    .lightbox{position:fixed;inset:0;z-index:200;display:none;place-items:start center;padding:76px 30px 40px;overflow:auto;background:rgba(5,10,20,.94);backdrop-filter:blur(10px)}.lightbox.open{display:grid}.lightbox figure{margin:0;text-align:center}.lightbox img{display:block;width:auto;height:auto;max-width:none;max-height:none;margin:0 auto;object-fit:contain;cursor:zoom-in;transition:width .18s ease}.lightbox figcaption{margin:14px 0 30px;color:#fff;font-size:12px}.lightbox-close{position:fixed;z-index:2;right:22px;top:18px;width:44px;height:44px;border:1px solid rgba(255,255,255,.45);border-radius:50%;color:#fff;background:rgba(16,25,47,.72);font-size:27px;cursor:pointer}.lightbox-tools{position:fixed;z-index:2;left:50%;top:18px;display:flex;align-items:center;gap:6px;padding:5px;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:rgba(16,25,47,.78);backdrop-filter:blur(12px);transform:translateX(-50%)}.lightbox-tools button{min-width:38px;height:34px;padding:0 12px;border:0;border-radius:999px;color:#fff;background:transparent;font:700 13px var(--body);cursor:pointer}.lightbox-tools button:hover{background:rgba(255,255,255,.14)}.lightbox-open{overflow:hidden}
+    @media (min-width:781px) and (max-height:900px){.page{padding-block:32px}h2{font-size:clamp(31px,4.2vw,54px);margin-bottom:20px}.kicker{margin-bottom:10px}.lede{font-size:17px;line-height:1.72}.media img{max-height:68vh}.product-card{min-height:270px;padding:22px}.honor-card img{height:235px}.basketball{min-height:400px}.systems-grid,.practice-cards{margin-top:20px}.system-card{padding:20px}.timeline{margin-top:18px}.time-item{padding:10px}.source-list a{padding:10px 0}}
+    @media (max-width:900px){html{scroll-snap-type:none}.nav{display:none}.cover{min-height:720px}.cover-main,.preface-grid,.cosi-grid,.mdf-grid,.xiaoz-grid,.feature-grid,.culture-grid,.mdf-page .mdf-grid,.xiaoz .xiaoz-grid{grid-template-columns:1fr}.signal,.hub-orbit{display:none}.cover-foot{align-items:start;flex-direction:column}.cover-foot p{text-align:left}.page{min-height:auto;padding:64px 24px}.practice-cards,.product-grid,.systems-grid,.honor-grid,.timeline,.source-list{grid-template-columns:1fr}.practice-cards{height:auto;min-height:0;grid-template-rows:auto}.practice-card:first-child{grid-row:auto}.product-card:nth-child(2){transform:none}.mdf-grid .media,.honor-hero .media{order:-1}.honor-card img{height:auto;max-height:70vh}.basketball{min-height:420px}.source-list a{grid-template-columns:28px 1fr}.source-list small{grid-column:2}.body-copy,.practice-card p,.system-card p,.product-card p,.culture-item p,.honor-card p{text-align:left;text-align:justify}footer{flex-direction:column}}
+    @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <nav class="nav" aria-label="月刊导航">
+    <a href="#cover" data-section="cover">01</a><a href="#preface" data-section="preface">02</a><a href="#cosi" data-section="cosi">03</a><a href="#mdf" data-section="mdf">04</a><a href="#xiaoz" data-section="xiaoz">05</a><a href="#practice" data-section="practice">06</a><a href="#products" data-section="products">07</a><a href="#systems" data-section="systems">08</a><a href="#hackathon" data-section="hackathon">09</a><a href="#honors" data-section="honors">10</a><a href="#culture" data-section="culture">11</a><a href="#timeline" data-section="timeline">12</a><a href="#sources" data-section="sources">13</a>
+  </nav>
+
+  <main>
+    <section class="cover" id="cover">
+      <header class="mast"><span>ZIXUN MONTHLY</span><span>2026 / NOVEMBER</span></header>
+      <div class="cover-main">
+        <div>
+          <p class="issue">VOL. 03 / OCTOBER REVIEW</p>
+          <h1>紫小讯<br>月刊</h1>
+          <p class="cover-sub">从业务成果、产品进展，到组织成长与文化时刻。<br>记录紫讯人的十月进展。</p>
+        </div>
+        <div class="signal" aria-hidden="true"><b>OCT</b><span>MONTHLY REVIEW</span></div>
+      </div>
+      <div class="cover-foot"><div class="chips"><span>公司进展</span><span>产品技术</span><span>学习成长</span><span>荣誉文化</span></div><p>2026年11月刊 · 内容截至2026.10.31</p></div>
+    </section>
+
+    <section class="page" id="preface">
+      <div class="kicker">Editor's Letter · 卷首语</div>
+      <div class="preface-grid">
+        <div data-reveal>
+          <h2>收获之后，<br>让能力流动起来</h2>
+          <p class="lede body-copy dropcap">十月，是收获的季节，也是蓄力再出发的起点。这个月，我们见证了AWS MDF专项的里程碑成果，迎来了Cosi Hub的正式上线，也在1024程序员节与篮球赛的欢乐中，感受到团队鲜活的力量。</p>
+          <p class="lede body-copy">AI Native的工作方式正在进入更多真实场景——从“小紫同学”的全面推广，到欧若拉项目的结项复盘；从个人提效，到好用能力被团队复用。变化，正在真实发生。</p>
+        </div>
+        <nav class="toc" aria-label="本期目录" data-reveal>
+          <h3>本期导读</h3>
+          <a href="#cosi"><b>01</b><span>Cosi Hub：让好用能力被复用</span></a>
+          <a href="#mdf"><b>02</b><span>AWS MDF：172万+阶段性成果</span></a>
+          <a href="#xiaoz"><b>03</b><span>小紫同学：问题先找 Agent</span></a>
+          <a href="#practice"><b>04</b><span>AI实践：复盘、知识与学习路径</span></a>
+          <a href="#products"><b>05</b><span>紫鸟产品：安全与经营效率进阶</span></a>
+          <a href="#hackathon"><b>06</b><span>荣誉时刻：技术实力与服务价值</span></a>
+          <a href="#culture"><b>07</b><span>企业文化：1024与“9耀紫讯”篮球赛</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="page cosi" id="cosi">
+      <div class="cosi-grid">
+        <div data-reveal>
+          <div class="kicker">Product & Collaboration · 产品与协作</div>
+          <h2>Cosi Hub正式上线，<br>让AI能力走向团队复用</h2>
+          <p class="lede body-copy">10月7日，Cosi Hub正式上线。作为公司级协作体、智能体与Skill的发布分享平台，它让伙伴们可以更便捷地查找、使用和分享已经被验证的AI能力，减少重复搭建。</p>
+          <p class="body-copy">这意味着，AI不再只是个人的一次尝试：一个好用的Skill、Agent或协作小队，可以继续服务更多真实任务，并成为组织可持续积累的能力资产。</p>
+          <div class="btns"><a class="btn" href="https://yxgb3sicy7.feishu.cn/wiki/AjCiwrm1gi3EDwkJn00cocTxnae" target="_blank" rel="noopener noreferrer">Cosi Hub使用手册</a></div>
+        </div>
+        <div class="hub-orbit" aria-label="Cosi Hub能力复用示意" data-reveal><div class="hub-core">COSI<br>HUB</div><span class="orb o1">Skill</span><span class="orb o2">Agent</span><span class="orb o3">协作小队</span><span class="orb o4">能力复用</span></div>
+      </div>
+    </section>
+
+    <section class="page mdf-page" id="mdf">
+      <div class="mdf-grid">
+        <figure class="media" data-reveal><span class="zoom-hint">点击查看大图 ＋</span><img class="zoomable" tabindex="0" role="button" src="../assets/2026-11/aws-mdf.jpg" alt="AWS MDF专项资金成果公示，累计172万元以上" data-caption="AWS MDF专项资金成果公示"></figure>
+        <div data-reveal>
+          <div class="kicker">Milestone · 阶段性成果</div>
+          <h2>AWS MDF专项<br>累计到位172万+</h2>
+          <div class="metric"><strong>172</strong><span>万+ · 人民币（不含税）</span></div>
+          <p class="body-copy">10月19日，由PMO牵头推动的AWS MDF专项传来阶段性捷报。从项目筹备、技术筑基、物料支撑、商机闭环到财务核查，每一笔都来自跨团队的高效协同。</p>
+          <p class="note">MDF专项仍在持续开展。后续项目如有市场推广、活动物料或技术资料等诉求，可主动对接PMO。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="page xiaoz" id="xiaoz">
+      <div class="xiaoz-grid">
+        <div data-reveal>
+          <div class="kicker">AI Service Desk · AI综合服务台</div>
+          <h2>有内部问题，<br>先问“小紫同学”</h2>
+          <p class="lede body-copy">10月22日，“小紫同学”AI综合服务台全面推广；10月30日，《小紫同学提问指南》同步发布。清晰的问题、期望获得的帮助与必要背景，能让回答更准确、更有用。</p>
+          <blockquote class="quote">“当我们在倡导更AI Native化的工作方式时，希望大家真正转变工作习惯——内部有问题先找Agent，而不是先找人。”</blockquote>
+          <div class="btns"><a class="btn" href="https://applink.feishu.cn/T9aJz7xA6R0v" target="_blank" rel="noopener noreferrer">进入小紫同学</a></div>
+        </div>
+        <figure class="media" data-reveal><span class="zoom-hint">点击查看大图 ＋</span><img class="zoomable" tabindex="0" role="button" src="../assets/2026-11/xiaozitongxue-guide.png" alt="小紫同学提问指南" data-caption="小紫同学提问指南：问得清楚，答案更有用"></figure>
+      </div>
+    </section>
+
+    <section class="page practice" id="practice">
+      <div class="kicker">Practice Archive · AI实践沉淀</div>
+      <h2>从复盘到方法，让一次实践继续生长</h2>
+      <p class="lede body-copy">十月，AI实践的关键词是“沉淀”：项目经验被复盘，视频生成方法被整理，项目管理学习路径被搭建。</p>
+      <div class="practice-cards">
+        <article class="practice-card" data-reveal><h3>欧若拉项目组AI组织转型实践</h3><p>10月27日，第十期AI应用实践案例以结项复盘的视角，分享运营推广、售后管理、产品研发、技术中台与销售管理五大板块的AI落地实践、可复用资产与经验教训。</p><ul><li>事务可以单点突破</li><li>组织变化需要由上而下推动</li><li>以真实业务事项验证AI价值</li></ul><div class="btns"><a class="btn" href="https://yxgb3sicy7.feishu.cn/wiki/PLI9wfdbsiSwUekrzAdcZbUHnog" target="_blank" rel="noopener noreferrer">查看项目复盘</a></div></article>
+        <article class="practice-card" data-reveal><h3>从理解视频到生成视频</h3><p>蔡腾（Hugo）结合LinkFox商品视频案例，分享如何将表达意图转化为可用画面。</p><div class="btns"><a class="btn" href="https://yxgb3sicy7.feishu.cn/wiki/Dr55wWyKDilnIukiqVNc6q0JnIb" target="_blank" rel="noopener noreferrer">进入知识库</a></div></article>
+        <article class="practice-card" data-reveal><h3>飞书项目AI专题学习路径</h3><p>从入门、精通到AI专题，让项目管理能力可持续进阶。</p><div class="btns"><a class="btn" href="https://yxgb3sicy7.feishu.cn/wiki/ONzfwgfE1ivCokk1OOkcwxLSnOC" target="_blank" rel="noopener noreferrer">查看学习路径</a></div></article>
+      </div>
+    </section>
+
+    <section class="page products" id="products">
+      <div class="kicker">Public Product Update · 紫鸟十月上新</div>
+      <h2>从安全智览到达人建联，<br>让跨境经营更稳、更快</h2>
+      <div class="product-grid">
+        <article class="product-card" data-reveal><span class="date">10 / 12</span><h3>紫鸟V6上线AI风险智览</h3><p>聚合风险信息，生成AI风险评估报告，帮助跨境卖家更直观地识别店铺运营风险。</p><div class="btns"><a class="btn" href="https://www.ziniao.com/help/docs/update_log/v6-changelog-history/" target="_blank" rel="noopener noreferrer">查看更新</a></div></article>
+        <article class="product-card" data-reveal><span class="date">10 / 14</span><h3>手机Passkey与移动端体验升级</h3><p>支持手机Passkey登录、直接文件传输，同时提升移动端启动速度，让安全登录与移动办公更顺手。</p><div class="btns"><a class="btn" href="https://www.ziniao.com/blog/6448.html" target="_blank" rel="noopener noreferrer">阅读官方推文</a></div></article>
+        <article class="product-card" data-reveal><span class="date">10 / 15</span><h3>TK达人建联助手上线</h3><p>覆盖达人发现、触达、消息沟通、样品跟踪与内容审核，让红人营销的关键步骤在同一条链路中衔接。</p><div class="btns"><a class="btn" href="https://www.ziniao.com/blog/6450.html" target="_blank" rel="noopener noreferrer">阅读官方推文</a></div></article>
+      </div>
+    </section>
+
+    <section class="page" id="systems">
+      <div class="kicker">Productivity System · 产品技术与组织效率</div>
+      <h2>让工具更好用，让流程更清晰</h2>
+      <div class="systems-grid">
+        <article class="system-card" data-reveal><time>10.14</time><h3>紫讯CLI重大更新</h3><p>zixun-cli迎来重大更新，进一步提升内部开发效率，让工程实践更稳定、更一致。</p><div class="btns"><a class="btn" href="https://applink.feishu.cn/T9axpX3Q0af7" target="_blank" rel="noopener noreferrer">查看更新</a></div></article>
+        <article class="system-card" data-reveal><time>10.23</time><h3>销售类合同模板与审批流程优化</h3><p>统一更新销售类合同模板，优化“非支付类”审批流程，并面向紫鸟、LinkFox、站斧与SIF四大业务线开展专题培训。</p><div class="btns"><a class="btn" href="https://yxgb3sicy7.feishu.cn/docx/T4lxdbJFdof9HOxTrQ9cg1L0nwd" target="_blank" rel="noopener noreferrer">查看课程妙记</a></div></article>
+        <article class="system-card" data-reveal><time>10.20</time><h3>内部人才市场持续开放</h3><p>持续更新面向内部员工的岗位信息，为部门与员工提供双向选择机会，支持组织内部的流动与成长。</p><div class="btns"><a class="btn" href="https://cloud.italent.cn/PageHome/Index?product=Recruitment&amp;keyName=Nusion&amp;pageCode=Recruitment.InternalRecruitmentJobAdsPCView&amp;navviewname=Recruitment.InternalRecruitmentJobAdsPCView&amp;appCode=Recruitment&amp;showNav=false&amp;_qsrcapp=Recruitment&amp;_qrt=html&amp;quark_s=5a2f5f7e82190b458e161c85ef100520f5d911f1ff9cb0a19f65ee255de0f6dd#/viewDynamic?t=t&amp;shadow_context=%7BappModel%3A%22italent%22%2Cuppid%3A%22%22%7D&amp;quark_s=b233fe5802c1ab7d5f142f0c0b131e98192f1e89569ee2973db1ef2b9174df37" target="_blank" rel="noopener noreferrer">进入内部人才市场</a></div></article>
+        <article class="system-card" data-reveal><time>10.09</time><h3>紫讯臻选：服务端从入门到弃坑</h3><p>林灿辉围绕并发、QPS、数据库、缓存、消息队列、权限、架构与故障排查等主题，帮助伙伴建立更完整的服务端思维。</p><div class="btns"><a class="btn" href="https://yxgb3sicy7.feishu.cn/wiki/XskewZuIPiJ4fbkXnLoceUoOnLe?create_from=copy_within_wiki" target="_blank" rel="noopener noreferrer">查看课程妙记</a></div></article>
+      </div>
+    </section>
+
+    <section class="page honor-hero" id="hackathon">
+      <div class="feature-grid">
+        <div data-reveal><div class="kicker">Bronze Award · 全国决赛铜奖</div><h2>三位伙伴，在12小时极限挑战中拿下铜奖</h2><p class="lede body-copy">恭喜林鸿燊、王自强、吴硕存斩获亚马逊云科技中国峰会12H黑客松极限赛全国决赛铜奖。继初赛凭借“NBA选秀模拟球探开发”项目脱颖而出后，三位伙伴在42支队伍汇聚的全国决赛中一路过关斩将，展现了出色的AI实践与协作能力。</p></div>
+        <figure class="media" data-reveal><span class="zoom-hint">点击查看大图 ＋</span><img class="zoomable" tabindex="0" role="button" src="../assets/2026-11/aws-hackathon.jpg" alt="亚马逊云科技12H黑客松极限赛全国决赛铜奖合影" data-caption="亚马逊云科技12H黑客松极限赛 · 全国决赛铜奖"></figure>
+      </div>
+    </section>
+
+    <section class="page honors" id="honors">
+      <div class="kicker">Honor Roll · 第三季度荣誉时刻</div>
+      <h2>让每一份专业、担当与成长被看见</h2>
+      <div class="honor-grid">
+        <article class="honor-card" data-reveal><span class="zoom-hint">查看大图 ＋</span><img class="zoomable" tabindex="0" role="button" src="../assets/2026-11/q3-stars.png" alt="2026年第三季度紫讯季度之星" data-caption="2026年第三季度 · 紫讯季度之星"><h3>Q3季度之星</h3><p>来自多个中心与部门的优秀伙伴，以专业与行动力为第三季度留下闪光坐标。</p></article>
+        <article class="honor-card" data-reveal><span class="zoom-hint">查看大图 ＋</span><img class="zoomable" tabindex="0" role="button" src="../assets/2026-11/sales-elite.png" alt="2026年第三季度紫讯销售菁英俱乐部" data-caption="2026年第三季度 · 紫讯销售菁英俱乐部"><h3>销售菁英俱乐部</h3><p>九位销售伙伴凭借优异表现入选2026年第三季度销售菁英俱乐部。</p></article>
+        <article class="honor-card" data-reveal><span class="zoom-hint">查看大图 ＋</span><img class="zoomable" tabindex="0" role="button" src="../assets/2026-11/service-stars.png" alt="2026年9月服务之星：李可颖、陈耿力、腾孝栋" data-caption="2026年9月服务之星：李可颖、陈耿力、腾孝栋"><h3>9月服务之星</h3><p>李可颖、陈耿力、腾孝栋，以业务扎实、专业细致、闭环处理与主动思考，让服务价值被看见。</p></article>
+      </div>
+    </section>
+
+    <section class="page culture" id="culture">
+      <div class="culture-grid">
+        <div class="basketball" data-reveal><div><div class="kicker" style="color:var(--lime)">Team Spirit · 赛场热度</div><h3>“9耀紫讯·虎纠分BA”篮球赛</h3><p>10月21日，福州分公司篮球赛热力开打。</p></div></div>
+        <div class="culture-list">
+          <div data-reveal><div class="kicker">Culture & Community · 企业文化</div><h2>代码之外，<br>也有热爱与欢呼</h2></div>
+          <article class="culture-item" data-reveal><time>10.23</time><h3>1024程序员节系列活动</h3><p>从紫讯圈话题“#1024无BUG运行#”、趣味知识赛，到福州线下局，程序员棗、技术感悟与Bug故事一起构成了属于技术团队的快乐派对。</p></article>
+          <article class="culture-item" data-reveal><time>10.19</time><h3>篮球社招新：来了就是社长</h3><p>每月两场，以球会友。从社团招新到“虎纠分BA”，让团队的活力从办公室延伸到赛场。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="timeline">
+      <div class="kicker">October Timeline · 十月大事记</div>
+      <h2>一个月，十二个值得记录的坐标</h2>
+      <div class="timeline">
+        <div class="time-item"><time>10.07</time><div><strong>Cosi Hub正式上线</strong><span>AI能力 · 团队复用</span></div></div>
+        <div class="time-item"><time>10.09</time><div><strong>“服务端 从入门到弃坑”开讲</strong><span>学习成长 · 工程思维</span></div></div>
+        <div class="time-item"><time>10.12</time><div><strong>Q3荣誉时刻与9月服务之星</strong><span>员工荣誉 · 价值被看见</span></div></div>
+        <div class="time-item"><time>10.13</time><div><strong>AWS黑客松全国决赛铜奖</strong><span>技术荣誉 · AI实践</span></div></div>
+        <div class="time-item"><time>10.14</time><div><strong>紫讯CLI重大更新</strong><span>开发效率 · 工具进阶</span></div></div>
+        <div class="time-item"><time>10.19</time><div><strong>AWS MDF专项累计到位172万+</strong><span>公司大事 · 协同成果</span></div></div>
+        <div class="time-item"><time>10.20</time><div><strong>内部人才市场更新</strong><span>人才发展 · 内部流动</span></div></div>
+        <div class="time-item"><time>10.21</time><div><strong>“9耀紫讯·虎纠分BA”开打</strong><span>企业文化 · 团队活力</span></div></div>
+        <div class="time-item"><time>10.22</time><div><strong>小紫同学全面推广</strong><span>AI Native · 内部问答</span></div></div>
+        <div class="time-item"><time>10.23</time><div><strong>1024程序员节与合同培训</strong><span>技术文化 · 流程优化</span></div></div>
+        <div class="time-item"><time>10.27</time><div><strong>欧若拉复盘与视频生成知识上新</strong><span>AI实践 · 知识沉淀</span></div></div>
+        <div class="time-item"><time>10.29—30</time><div><strong>飞书项目学习路径与提问指南</strong><span>学习成长 · 方法更新</span></div></div>
+      </div>
+    </section>
+
+    <section class="page sources" id="sources">
+      <div class="kicker">Source Desk · 来源直达</div>
+      <h2>延伸阅读与信息入口</h2>
+      <div class="source-list">
+        <a href="https://yxgb3sicy7.feishu.cn/wiki/AjCiwrm1gi3EDwkJn00cocTxnae" target="_blank" rel="noopener noreferrer"><b>01</b><span>Cosi Hub使用手册</span><small>飞书知识库 ↗</small></a>
+        <a href="https://applink.feishu.cn/T9aJz7xA6R0v" target="_blank" rel="noopener noreferrer"><b>02</b><span>小紫同学AI综合服务台</span><small>飞书应用 ↗</small></a>
+        <a href="https://yxgb3sicy7.feishu.cn/wiki/PLI9wfdbsiSwUekrzAdcZbUHnog" target="_blank" rel="noopener noreferrer"><b>03</b><span>欧若拉项目AI组织转型复盘</span><small>飞书知识库 ↗</small></a>
+        <a href="https://yxgb3sicy7.feishu.cn/wiki/Dr55wWyKDilnIukiqVNc6q0JnIb" target="_blank" rel="noopener noreferrer"><b>04</b><span>从理解视频到生成视频</span><small>飞书知识库 ↗</small></a>
+        <a href="https://yxgb3sicy7.feishu.cn/wiki/ONzfwgfE1ivCokk1OOkcwxLSnOC" target="_blank" rel="noopener noreferrer"><b>05</b><span>飞书项目AI专题学习路径</span><small>飞书知识库 ↗</small></a>
+        <a href="https://applink.feishu.cn/T9axpX3Q0af7" target="_blank" rel="noopener noreferrer"><b>06</b><span>紫讯CLI更新</span><small>飞书内部 ↗</small></a>
+        <a href="https://yxgb3sicy7.feishu.cn/docx/T4lxdbJFdof9HOxTrQ9cg1L0nwd" target="_blank" rel="noopener noreferrer"><b>07</b><span>销售类合同模板与审批流程优化</span><small>课程妙记 ↗</small></a>
+        <a href="https://www.ziniao.com/help/docs/update_log/v6-changelog-history/" target="_blank" rel="noopener noreferrer"><b>08</b><span>紫鸟V6更新记录</span><small>紫鸟官网 ↗</small></a>
+        <a href="https://www.ziniao.com/blog/6448.html" target="_blank" rel="noopener noreferrer"><b>09</b><span>手机Passkey与移动端能力升级</span><small>紫鸟官网 ↗</small></a>
+        <a href="https://www.ziniao.com/blog/6450.html" target="_blank" rel="noopener noreferrer"><b>10</b><span>TK达人建联助手上线</span><small>紫鸟官网 ↗</small></a>
+        <a href="https://www.ziniao.com/blog/6458.html" target="_blank" rel="noopener noreferrer"><b>11</b><span>紫鸟V6 HarmonyOS与移动端升级</span><small>紫鸟官网 ↗</small></a>
+        <a href="https://www.ziniao.com/blog/6462.html" target="_blank" rel="noopener noreferrer"><b>12</b><span>黑五大促的AI实战工具</span><small>延伸阅读 ↗</small></a>
+        <a href="https://yxgb3sicy7.feishu.cn/wiki/XskewZuIPiJ4fbkXnLoceUoOnLe?create_from=copy_within_wiki" target="_blank" rel="noopener noreferrer"><b>13</b><span>紫讯臻选：服务端从入门到弃坑</span><small>课程妙记 ↗</small></a>
+      </div>
+    </section>
+    <footer><span>紫小讯月刊 · 2026年11月刊</span><span>十月回顾 · 整理于2026.11.03</span></footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片大图预览" aria-hidden="true"><div class="lightbox-tools" aria-label="图片缩放控制"><button id="zoomOut" type="button" aria-label="缩小">−</button><button id="zoomFit" type="button">适应宽度</button><button id="zoomIn" type="button" aria-label="放大">＋</button></div><button class="lightbox-close" type="button" aria-label="关闭大图">×</button><figure><img src="" alt=""><figcaption></figcaption></figure></div>
+  <script>
+    const progress=document.getElementById('progress');const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=`${max>0?(scrollY/max)*100:0}%`};addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+    const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('revealed');revealObserver.unobserve(entry.target)}}),{threshold:.11});document.querySelectorAll('[data-reveal]').forEach(node=>revealObserver.observe(node));
+    const navLinks=[...document.querySelectorAll('.nav a')];const sectionObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting)navLinks.forEach(link=>link.classList.toggle('active',link.dataset.section===entry.target.id))}),{threshold:.45});document.querySelectorAll('.cover[id],.page[id]').forEach(section=>sectionObserver.observe(section));
+    const lightbox=document.getElementById('lightbox'),boxImage=lightbox.querySelector('img'),boxCaption=lightbox.querySelector('figcaption'),boxClose=lightbox.querySelector('.lightbox-close'),zoomOut=document.getElementById('zoomOut'),zoomFit=document.getElementById('zoomFit'),zoomIn=document.getElementById('zoomIn');let lastFocus=null,zoomWidth=0,minZoomWidth=0,maxZoomWidth=0;const applyZoom=width=>{zoomWidth=Math.max(minZoomWidth,Math.min(maxZoomWidth,width));boxImage.style.width=`${Math.round(zoomWidth)}px`;boxImage.style.cursor=zoomWidth<maxZoomWidth?'zoom-in':'zoom-out'};const fitImageWidth=()=>{const portrait=boxImage.naturalHeight>boxImage.naturalWidth*1.25,targetRatio=innerWidth<=900?.9:(portrait?.68:.88);minZoomWidth=Math.min(boxImage.naturalWidth,innerWidth*targetRatio);maxZoomWidth=Math.max(minZoomWidth,Math.min(boxImage.naturalWidth*1.6,innerWidth*1.5));applyZoom(minZoomWidth);lightbox.scrollTo({top:0,left:0})};const openBox=image=>{lastFocus=image;boxImage.alt=image.alt;boxCaption.textContent=image.dataset.caption||image.alt;boxImage.onload=fitImageWidth;boxImage.src=image.currentSrc||image.src;lightbox.classList.add('open');lightbox.setAttribute('aria-hidden','false');document.body.classList.add('lightbox-open');boxClose.focus()};const closeBox=()=>{lightbox.classList.remove('open');lightbox.setAttribute('aria-hidden','true');document.body.classList.remove('lightbox-open');boxImage.src='';boxImage.style.width='';if(lastFocus)lastFocus.focus()};document.querySelectorAll('.zoomable').forEach(image=>{image.addEventListener('click',()=>openBox(image));image.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openBox(image)}})});zoomIn.addEventListener('click',()=>applyZoom(zoomWidth*1.25));zoomOut.addEventListener('click',()=>applyZoom(zoomWidth/1.25));zoomFit.addEventListener('click',fitImageWidth);boxImage.addEventListener('click',()=>{if(zoomWidth>=maxZoomWidth*.98)applyZoom(minZoomWidth);else applyZoom(zoomWidth*1.35)});boxClose.addEventListener('click',closeBox);lightbox.addEventListener('click',event=>{if(event.target===lightbox)closeBox()});addEventListener('keydown',event=>{if(event.key==='Escape'&&lightbox.classList.contains('open'))closeBox();if(lightbox.classList.contains('open')&&(event.key==='+'||event.key==='='))applyZoom(zoomWidth*1.25);if(lightbox.classList.contains('open')&&event.key==='-')applyZoom(zoomWidth/1.25)});
+  </script>
+</body>
+</html>
+
