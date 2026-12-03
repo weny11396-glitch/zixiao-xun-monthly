@@ -233,7 +233,7 @@ section{padding:clamp(55px,7vw,110px) var(--gutter);border:none}h2{font:900 clam
   display: grid;
   place-items: center;
   width: 34px;
-  height: clamp(22px, calc((100dvh - 91px) / 12), 34px);
+  height: clamp(22px, calc((100dvh - 96px) / 13), 34px);
   border-radius: 11px;
   color: #555f58;
   font: 800 10px var(--display);
@@ -453,18 +453,38 @@ section{padding:clamp(55px,7vw,110px) var(--gutter);border:none}h2{font:900 clam
   #business .brand-interview { grid-template-columns: 1fr; }
 }
 </style>
+<style>
+#linkfox { background: linear-gradient(135deg, #eef4ff, #f2f8f2); }
+#linkfox .label { color: #2656b3; }
+#linkfox .linkfox-deck { max-width: 62em; }
+.linkfox-grid, .linkfox-access {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: clamp(8px,1.6svh,14px) clamp(14px,3vw,36px);
+}
+#linkfox .linkfox-grid article { padding: clamp(10px,1.7vw,22px); border-radius: 8px; background: #e3ecff; }
+#linkfox .linkfox-grid article:nth-child(2n) { background: #e0f1e8; }
+#linkfox article h3 { margin: 0 0 4px; }
+#linkfox article p, #linkfox .linkfox-access p { margin: 0; }
+#linkfox .linkfox-access { margin-top: clamp(14px,2.4svh,24px); padding-top: 10px; border-top: 1px solid #2853bb48; }
+#linkfox .linkfox-access h3 { grid-column: 1 / -1; margin: 0; }
+@media (max-width: 700px) {
+  .linkfox-grid, .linkfox-access { grid-template-columns: 1fr; }
+}
+</style>
 <nav class="issue-rail" aria-label="页码导览">
   <a href="#cover" aria-label="01 封面" aria-current="location">01</a>
   <a href="#preface" aria-label="02 卷首语">02</a>
   <a href="#featured" aria-label="03 本期头条">03</a>
   <a href="#business" aria-label="04 品牌现场">04</a>
-  <a href="#organization" aria-label="05 公司要闻">05</a>
-  <a href="#feedback" aria-label="06 紫讯圈">06</a>
-  <a href="#office" aria-label="07 办公日常">07</a>
-  <a href="#notices" aria-label="08 办公提醒">08</a>
-  <a href="#workshop" aria-label="09 豆包 AI 工作坊预告">09</a><a href="#learning" aria-label="10 学习与成长">10</a>
-  <a href="#people" aria-label="11 服务之星">11</a>
-  <a href="#timeline" aria-label="12 十一月大事记">12</a>
+  <a href="#linkfox" aria-label="05 LinkFox 产品动态">05</a>
+  <a href="#organization" aria-label="06 公司要闻">06</a>
+  <a href="#feedback" aria-label="07 紫讯圈">07</a>
+  <a href="#office" aria-label="08 办公日常">08</a>
+  <a href="#notices" aria-label="09 办公提醒">09</a>
+  <a href="#workshop" aria-label="10 豆包 AI 工作坊预告">10</a><a href="#learning" aria-label="11 学习与成长">11</a>
+  <a href="#people" aria-label="12 服务之星">12</a>
+  <a href="#timeline" aria-label="13 十一月大事记">13</a>
 </nav>
 <section class="cover" id="cover">
       <header class="mast"><span>ZIXUN MONTHLY</span><span>2026 / DECEMBER</span></header>
@@ -491,11 +511,12 @@ section{padding:clamp(55px,7vw,110px) var(--gutter);border:none}h2{font:900 clam
       <h3>本期导读</h3>
       <a href="#featured"><b>01</b><span>紫鸟浏览器三项指标位居行业前列</span></a>
       <a href="#business"><b>02</b><span>出海圆桌与《了不起的行业》</span></a>
-      <a href="#organization"><b>03</b><span>三个中心组织及人员调整</span></a>
-      <a href="#feedback"><b>04</b><span>紫讯圈建议回应</span></a>
-      <a href="#office"><b>05</b><span>小紫同学一周年与办公日常</span></a>
-      <a href="#workshop"><b>06</b><span>豆包 AI 工作坊预告</span></a><a href="#learning"><b>07</b><span>学习与成长</span></a>
-      <a href="#people"><b>08</b><span>十月服务之星</span></a>
+      <a href="#linkfox"><b>03</b><span>LinkFox 接入 WorkBuddy</span></a>
+      <a href="#organization"><b>04</b><span>三个中心组织及人员调整</span></a>
+      <a href="#feedback"><b>05</b><span>紫讯圈建议回应</span></a>
+      <a href="#office"><b>06</b><span>小紫同学一周年与办公日常</span></a>
+      <a href="#workshop"><b>07</b><span>豆包 AI 工作坊预告</span></a><a href="#learning"><b>08</b><span>学习与成长</span></a>
+      <a href="#people"><b>09</b><span>十月服务之星</span></a>
     </nav>
   </div>
 </section>
@@ -534,6 +555,22 @@ section{padding:clamp(55px,7vw,110px) var(--gutter);border:none}h2{font:900 clam
   </div>
   <a class="wechat-link" href="https://weixin.qq.com/sph/A5qVPgZ4WP" target="_blank" rel="noopener noreferrer">观看本期访谈 ↗</a>
 </article></section>
+<section id="linkfox" aria-labelledby="linkfox-title">
+  <span class="label">产品动态 · LinkFox</span>
+  <h2 id="linkfox-title">LinkFox 接入 WorkBuddy</h2>
+  <p class="linkfox-deck">从调研新品类到制作商品图，再到上线后看广告和店铺数据，跨境卖家可以在 WorkBuddy 里用自然语言发起任务，调用 LinkFox 的对应能力。</p>
+  <div class="linkfox-grid">
+    <article><h3>市场调研</h3><p>以美国户外储能为例，输入目标市场和品类，生成包含关键词需求、商品方向和竞争情况的报告。</p></article>
+    <article><h3>跨境选品</h3><p>以亚马逊便携咖啡机为例，按关键词查看相关商品、价格区间和竞争情况。也可按需调用 TikTok、Shopee 选品或 1688 货源技能。</p></article>
+    <article><h3>商品图和短视频</h3><p>上传一张户外水杯图，说明渠道、画面用途和卖点，可生成社媒展示图，也能用同一张图制作短视频。</p></article>
+    <article><h3>上线后运营</h3><p>亚马逊卖家可继续调用广告、店铺运营和前台数据分析技能，处理发布后的日常任务。</p></article>
+  </div>
+  <div class="linkfox-access">
+    <h3>在 WorkBuddy 里怎么找</h3>
+    <p><b>按场景开始</b>　电脑端「发现应用」→ 搜索 LinkFox → 打开「LinkFox 跨境电商 AI 运营助手」。</p>
+    <p><b>找具体技能</b>　进入「专家·技能·连接器」→「技能」→ 搜索 LinkFox，选择所需技能并按提示连接。</p>
+  </div>
+</section>
 <section id="organization"><span class="label">公司要闻 ／ 11 月 17 日</span><h2>三个中心组织及人员调整</h2><p>公司发布《关于紫鸟产品中心、数智服务中心、AI产品中心组织及人员调整的通知》。涉及这三个中心的组织架构、人员安排与具体分工，请查阅公告原文。</p><a href="https://applink.feishu.cn/T9btFWyRG1OL" target="_blank" rel="noopener noreferrer">查看组织及人员调整通知 ↗</a></section>
 <section id="feedback"><span class="label">本期关注 · 11 月 23 日</span><div class="split"><div><h2>紫讯圈上线以来，<br>476 位伙伴到访</h2><div class="stats"><span><strong>202</strong>篇帖子</span><span><strong>6,329</strong>次累计访问</span><span><strong>476</strong>位累计访客</span></div><p>11 月 23 日，「坦诚有回应」专题公布了 8 条建议的处理进展。部门活动报销审批流程已优化，LinkFox 改进了原图放大体验，冰箱冷冻区安排了每周清理。关于员工福利礼品的建议已登记并转交行政同事。</p><a href="https://yxgb3sicy7.feishuapp.com/app/app_17a329jdde9" target="_blank" rel="noopener noreferrer">进入紫讯圈 ↗</a></div><figure><button class="poster" aria-label="放大紫讯圈 · 8 条建议的回应"><img loading="lazy" src="feedback.png" alt="紫讯圈 · 8 条建议的回应"></button><figcaption>紫讯圈 · 8 条建议的回应 · 点击放大</figcaption></figure></div></section>
 <section id="office"><span class="label">办公日常</span><h2>小紫一岁了，现在还能帮你开证明</h2><p>考勤补卡、加班打车、发票抬头、新人邮箱开通，是同事们最常问的四类问题。到 11 月 13 日上线满一周年，小紫同学累计响应 <b>5,264 条咨询</b>，服务 <b>417 位同事</b>，AI 自助解决率为 <b>90%</b>。</p><p>11 月 30 日，在职及收入证明开具功能上线。需要证明时，在飞书对小紫说「我要开在职/收入证明」，按提示选择用途。核对个人信息并回复「确认」后，系统会生成 PDF 并发起审批。收到审批通过的消息，就能下载带电子印章的证明。<a class="office-entry" href="https://applink.feishu.cn/T9aJz7xA6R0v" target="_blank" rel="noopener noreferrer">进入小紫同学 ↗</a></p><div class="pair gallery"><figure><button class="poster" aria-label="放大小紫同学一周年"><img loading="lazy" src="anniversary.png" alt="小紫同学一周年"></button><figcaption>小紫同学一周年 · 点击放大</figcaption></figure><figure><button class="poster" aria-label="放大在职／收入证明办理指南"><img loading="lazy" src="proof.png" alt="在职／收入证明办理指南"></button><figcaption>在职／收入证明办理指南 · 点击放大</figcaption></figure></div></section>
