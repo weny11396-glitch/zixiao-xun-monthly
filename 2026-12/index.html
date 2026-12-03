@@ -456,6 +456,17 @@ section{padding:clamp(55px,7vw,110px) var(--gutter);border:none}h2{font:900 clam
 <style>
 #linkfox { background: linear-gradient(135deg, #eef4ff, #f2f8f2); }
 #linkfox .label { color: #2656b3; }
+#linkfox .linkfox-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.4fr); align-items: center; gap: clamp(16px,3vw,40px); }
+#linkfox .linkfox-art { display: grid; place-items: center; }
+#linkfox .linkfox-art .poster { width: min(100%,34svh); padding: 0; overflow: hidden; }
+#linkfox .linkfox-art img { width: 100%; height: auto; }
+#linkfox .linkfox-source { margin: 12px 0 0; }
+#linkfox .wechat-link { color: #25499f; border-color: #25499f; }
+#linkfox .wechat-link:hover { background: #dbe7ff; }
+@media (max-width: 700px) {
+  #linkfox .linkfox-layout { grid-template-columns: 1fr; }
+  #linkfox .linkfox-art .poster { width: min(100%,280px); }
+}
 #linkfox .linkfox-deck { max-width: 62em; }
 .linkfox-grid, .linkfox-access {
   display: grid;
@@ -547,7 +558,7 @@ section{padding:clamp(55px,7vw,110px) var(--gutter);border:none}h2{font:900 clam
   <li><b>为不同市场做不同版本。</b> 按当地用户的表达习惯和审美调整商品文案与图片。</li>
   <li><b>跟上当地的工作节奏。</b> 让系统接手回复消息、监测异常等高频动作，把需要判断的事留给团队。</li>
 </ul>
-<a class="wechat-link" href="https://mp.weixin.qq.com/s/hGaRdVUdogtI13ZQLIP0Vg" target="_blank" rel="noopener noreferrer">阅读公众号原文 ↗</a></div><figure><img class="summit" src="summit-roundtable.jpg" alt="腾讯全球数字生态大会国际出海峰会圆桌现场"><figcaption>2026 腾讯全球数字生态大会 · 国际出海峰会圆桌现场</figcaption></figure></div><article class="brand-interview" id="interview">
+<a class="wechat-link" href="https://mp.weixin.qq.com/s/QAt7g2rSy5YYu9-L_dq2FQ" target="_blank" rel="noopener noreferrer">阅读公众号原文 ↗</a></div><figure><img class="summit" src="summit-roundtable.jpg" alt="腾讯全球数字生态大会国际出海峰会圆桌现场"><figcaption>2026 腾讯全球数字生态大会 · 国际出海峰会圆桌现场</figcaption></figure></div><article class="brand-interview" id="interview">
   <div>
     <small>紫鸟浏览器 ·《了不起的行业》</small>
     <h3>从大公司到跨境创业，对话邓志强</h3>
@@ -557,7 +568,7 @@ section{padding:clamp(55px,7vw,110px) var(--gutter);border:none}h2{font:900 clam
 </article></section>
 <section id="linkfox" aria-labelledby="linkfox-title">
   <span class="label">产品动态 · LinkFox</span>
-  <h2 id="linkfox-title">LinkFox 接入 WorkBuddy</h2>
+  <h2 id="linkfox-title">LinkFox接入WorkBuddy，跨境电商运营全流程交给AI</h2><div class="linkfox-layout"><div>
   <p class="linkfox-deck">从调研新品类到制作商品图，再到上线后看广告和店铺数据，跨境卖家可以在 WorkBuddy 里用自然语言发起任务，调用 LinkFox 的对应能力。</p>
   <div class="linkfox-grid">
     <article><h3>市场调研</h3><p>以美国户外储能为例，输入目标市场和品类，生成包含关键词需求、商品方向和竞争情况的报告。</p></article>
@@ -569,6 +580,14 @@ section{padding:clamp(55px,7vw,110px) var(--gutter);border:none}h2{font:900 clam
     <h3>在 WorkBuddy 里怎么找</h3>
     <p><b>按场景开始</b>　电脑端「发现应用」→ 搜索 LinkFox → 打开「LinkFox 跨境电商 AI 运营助手」。</p>
     <p><b>找具体技能</b>　进入「专家·技能·连接器」→「技能」→ 搜索 LinkFox，选择所需技能并按提示连接。</p>
+  </div>
+<p class="linkfox-source"><a class="wechat-link" href="https://mp.weixin.qq.com/s/hGaRdVUdogtI13ZQLIP0Vg" target="_blank" rel="noopener noreferrer">阅读公众号原文 ↗</a></p>
+  </div>
+  <figure class="linkfox-art">
+    <button class="poster" aria-label="放大 LinkFox 与 WorkBuddy 海报">
+      <img loading="lazy" src="linkfox-workbuddy.webp" alt="LinkFox × WorkBuddy 海报：你的跨境 AI 搭子" width="1080" height="1920">
+    </button>
+  </figure>
   </div>
 </section>
 <section id="organization"><span class="label">公司要闻 ／ 11 月 17 日</span><h2>三个中心组织及人员调整</h2><p>公司发布《关于紫鸟产品中心、数智服务中心、AI产品中心组织及人员调整的通知》。涉及这三个中心的组织架构、人员安排与具体分工，请查阅公告原文。</p><a href="https://applink.feishu.cn/T9btFWyRG1OL" target="_blank" rel="noopener noreferrer">查看组织及人员调整通知 ↗</a></section>
@@ -684,7 +703,7 @@ function zoom(){big.style.width=nativeLimit()+'px'}
 for (const button of document.querySelectorAll('.poster')) {
   button.onclick = () => {
     const image = button.querySelector('img');
-    const initialView = button.closest('#office') ? fit : wide;
+    const initialView = button.closest('#office, #linkfox') ? fit : wide;
     big.alt = image.alt;
     big.onload = initialView;
     big.src = image.src;
